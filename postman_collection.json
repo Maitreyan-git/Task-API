@@ -1,0 +1,225 @@
+{
+  "info": {
+    "_postman_id": "f8b9440b-7369-40c9-9168-054c4a933db9",
+    "name": "Task Management API",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53577266",
+    "_collection_link": "https://go.postman.co/collection/53577266-f8b9440b-7369-40c9-9168-054c4a933db9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Delete Task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjBhYWRhMjAxLTllNDctNGM0Mi1hODdlLTBkNmYwMGE2NWYxNSIsImVtYWlsIjoidGVzdEBnbWFpbC5jb20iLCJpYXQiOjE3NzQ3Mjg3NzUsImV4cCI6MTc3NTMzMzU3NX0.r9V1Jg7hEmYx37PSI1pcRz6MkPHGMPExNww74Tx2EJ4",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in-progress\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/41ad6393-c5b9-48e1-bda1-b3f46dcd00f5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks",
+            "41ad6393-c5b9-48e1-bda1-b3f46dcd00f5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Test User - 1\",\r\n  \"email\": \"test1@gmail.com\",\r\n  \"password\": \"1234567\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"test1@gmail.com\",\r\n  \"password\": \"1234567\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create tasks",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjE4NThhNWVhLTM5MjQtNDE2ZC05MDE0LTMyYTNkMWJmYWIzYyIsImVtYWlsIjoidGVzdDFAZ21haWwuY29tIiwiaWF0IjoxNzc0NzI5NjQ1LCJleHAiOjE3NzUzMzQ0NDV9.YVF6Wu53Y-H29CCbdrUaSMD0OXBBmBVy1pY0ub8APoM",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"My First Task\",\r\n  \"description\": \"This is a test task\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all tasks",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjE4NThhNWVhLTM5MjQtNDE2ZC05MDE0LTMyYTNkMWJmYWIzYyIsImVtYWlsIjoidGVzdDFAZ21haWwuY29tIiwiaWF0IjoxNzc0NzI5NjQ1LCJleHAiOjE3NzUzMzQ0NDV9.YVF6Wu53Y-H29CCbdrUaSMD0OXBBmBVy1pY0ub8APoM",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Task status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjE4NThhNWVhLTM5MjQtNDE2ZC05MDE0LTMyYTNkMWJmYWIzYyIsImVtYWlsIjoidGVzdDFAZ21haWwuY29tIiwiaWF0IjoxNzc0NzI5NjQ1LCJleHAiOjE3NzUzMzQ0NDV9.YVF6Wu53Y-H29CCbdrUaSMD0OXBBmBVy1pY0ub8APoM",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"in-progress\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/c89fc156-60e6-4916-ade8-138494ab0447/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks",
+            "c89fc156-60e6-4916-ade8-138494ab0447",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
